@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CF Vault</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand-row">
+        <img src="../../icons/icon48.png" alt="CF Vault" class="logo" />
+        <div>
+          <h1>CF Vault</h1>
+          <p id="repo-status" class="repo-status">Checking setup...</p>
+        </div>
+      </div>
+      <button id="open-dashboard-btn" class="btn btn-primary btn-sm" title="Open Full Library & Settings">
+        Dashboard
+      </button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span id="stat-solved" class="stat-val green">0</span>
+        <span class="stat-lbl">Solved</span>
+      </div>
+      <div class="stat-card">
+        <span id="stat-attempted" class="stat-val amber">0</span>
+        <span class="stat-lbl">Attempted</span>
+      </div>
+      <div class="stat-card">
+        <span id="stat-review" class="stat-val indigo">0</span>
+        <span class="stat-lbl">Review</span>
+      </div>
+      <div class="stat-card">
+        <span id="stat-favs" class="stat-val gold">0</span>
+        <span class="stat-lbl">★ Favs</span>
+      </div>
+      <div class="stat-card">
+        <span id="stat-streak" class="stat-val">0d</span>
+        <span class="stat-lbl">Streak</span>
+      </div>
+    </section>
+
+    <section class="filters">
+      <input id="search-input" type="search" placeholder="Search problem ID, title, tag..." />
+      <div class="filter-row">
+        <select id="status-filter">
+          <option value="all">All Statuses</option>
+          <option value="favs">★ Favourites Only</option>
+          <option value="solved">Solved</option>
+          <option value="attempted">Attempted</option>
+          <option value="review">Need Review</option>
+          <option value="unsolved">Unsolved</option>
+        </select>
+        <select id="category-filter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="question-list" class="question-list"></main>
+
+    <div id="popup-banner" class="banner hidden"></div>
+
+    <footer class="footer">
+      <button id="sync-cf-btn" class="btn btn-ghost">Sync CF History</button>
+      <button id="sync-gh-btn" class="btn btn-ghost">Sync GitHub Index</button>
+      <button id="open-settings-btn" class="btn btn-ghost">Settings</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

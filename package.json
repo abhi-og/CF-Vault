@@ -1,0 +1,10 @@
+{
+  "name": "cf-vault-extension",
+  "version": "1.0.0",
+  "description": "Codeforces question library, solve status tracker, favorites, categories, and GitHub auto-push Chrome extension.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "private": true
+}

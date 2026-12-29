@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CF Vault — Codeforces Questions Library & GitHub Sync</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="../../icons/icon48.png" alt="CF Vault" class="brand-icon" />
+        <div>
+          <h1>CF Vault</h1>
+          <span id="topbar-subtitle" class="subtitle">Codeforces Questions Library & GitHub Sync</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="library">Questions Library</button>
+        <button class="tab-btn" data-tab="history">Push Log</button>
+        <button class="tab-btn" data-tab="settings">GitHub & Settings</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="dash-sync-cf-btn" class="btn btn-secondary">Sync CF History</button>
+        <button id="dash-sync-gh-btn" class="btn btn-primary">Sync Index to GitHub</button>
+      </div>
+    </header>
+
+    <div id="global-alert" class="global-alert hidden"></div>
+
+    <!-- LIBRARY TAB -->
+    <section id="tab-library" class="tab-panel active">
+      <div class="stats-bar">
+        <div class="kpi-card">
+          <div id="kpi-total" class="kpi-num">0</div>
+          <div class="kpi-label">Total Tracked</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpi-solved" class="kpi-num green">0</div>
+          <div class="kpi-label">Solved</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpi-attempted" class="kpi-num amber">0</div>
+          <div class="kpi-label">Attempted</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpi-review" class="kpi-num indigo">0</div>
+          <div class="kpi-label">Need Review</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpi-favs" class="kpi-num gold">0</div>
+          <div class="kpi-label">★ Favourites</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpi-today" class="kpi-num">0</div>
+          <div class="kpi-label">Solved Today</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpi-streak" class="kpi-num">0d</div>
+          <div class="kpi-label">Daily Streak</div>
+        </div>
+      </div>
+
+      <div class="library-body">
+        <aside class="cat-sidebar">
+          <div class="sidebar-header">
+            <h3>Categories</h3>
+            <button id="add-question-open-btn" class="btn btn-sm btn-primary">+ Add</button>
+          </div>
+          <div id="category-nav" class="category-nav"></div>
+        </aside>
+
+        <main class="library-main">
+          <div class="toolbar">
+            <input id="lib-search" type="search" class="search-input" placeholder="Search by problem ID, title, tag, or notes..." />
+            <select id="lib-status-filter">
+              <option value="all">All Statuses</option>
+              <option value="solved">Solved</option>
+              <option value="attempted">Attempted</option>
+              <option value="review">Need Review</option>
+              <option value="unsolved">Unsolved</option>
+            </select>
+            <select id="lib-rating-filter">
+              <option value="all">All Ratings</option>
+              <option value="0-1199">800 – 1199</option>
+              <option value="1200-1599">1200 – 1599</option>
+              <option value="1600-1999">1600 – 1999</option>
+              <option value="2000-4000">2000+</option>
+              <option value="unrated">Unrated</option>
+            </select>
+            <select id="lib-sort">
+              <option value="updated">Recently Updated</option>
+              <option value="rating-asc">Rating: Low to High</option>
+              <option value="rating-desc">Rating: High to Low</option>
+              <option value="key">Problem ID</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th style="width: 36px;">★</th>
+                  <th>Problem</th>
+                  <th>Status</th>
+                  <th>Primary Category</th>
+                  <th>Tags</th>
+                  <th>Rating</th>
+                  <th>GitHub</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lib-tbody"></tbody>
+            </table>
+            <div id="lib-empty" class="empty-box hidden">
+              No questions match this view yet. Solve a problem on Codeforces, click "Sync CF History", or click "+ Add" to add one manually.
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section id="tab-history" class="tab-panel">
+      <div class="panel-container">
+        <h2>GitHub Push Activity Log</h2>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-grid">
+        <div class="card">
+          <h2>GitHub Connection</h2>
+          <p class="help-text">
+            Use a GitHub Personal Access Token (Classic token with <code>repo</code> scope, or Fine-grained token with <code>Contents: Read and write</code> on your target repository).
+          </p>
+
+          <label class="field">
+            <span>Personal Access Token (PAT)</span>
+            <div class="input-row">
+              <input id="set-gh-token" type="password" placeholder="ghp_... or github_pat_..." />
+              <button id="verify-token-btn" class="btn btn-secondary">Verify & Load Repos</button>
+            </div>
+            <small id="token-verify-status" class="muted"></small>
+          </label>
+
+          <label class="field">
+            <span>Paste Any Repo URL or owner/repo (Public or Private)</span>
+            <div class="input-row">
+              <input id="set-repo-url" type="text" placeholder="https://github.com/username/my-cf-repo or username/repo" />
+              <button id="connect-repo-btn" class="btn btn-primary">Connect & Initialize</button>
+            </div>
+            <small id="repo-connect-status" class="muted"></small>
+          </label>
+
+          <div class="two-col">
+            <label class="field">
+              <span>Or Pick From Your Repos</span>
+              <select id="set-repo-select">
+                <option value="">-- Load repos or paste URL above --</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Branch</span>
+              <input id="set-gh-branch" type="text" placeholder="main" />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label class="field">
+              <span>GitHub Owner</span>
+              <input id="set-gh-owner" type="text" placeholder="username or org" />
+            </label>
+            <label class="field">
+              <span>Repository Name</span>
+              <input id="set-gh-repo" type="text" placeholder="codeforces-solutions" />
+            </label>
+          </div>
+
+          <div id="saved-repos-wrap" class="subcard hidden">
+            <h4>Saved Repositories (Click to Switch)</h4>
+            <div id="saved-repos-list" class="chips-list"></div>
+          </div>
+
+          <div class="subcard">
+            <h4>Or Create a New GitHub Repository</h4>
+            <div class="input-row">
+              <input id="new-repo-name" type="text" placeholder="codeforces-library" />
+              <select id="new-repo-visibility" class="compact-select">
+                <option value="private">Private</option>
+                <option value="public">Public</option>
+              </select>
+              <button id="create-repo-btn" class="btn btn-secondary">Create Repo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Codeforces & Auto-Push Rules</h2>
+
+          <label class="field">
+            <span>Codeforces Handle</span>
+            <div class="input-row">
+              <input id="set-cf-handle" type="text" placeholder="e.g. tourist" />
+              <button id="settings-sync-cf-btn" class="btn btn-secondary">Import Submissions</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>GitHub Repo File Layout</span>
+            <select id="set-repo-layout">
+              <option value="solutions_category_file">Clean: solutions/&lt;category&gt;/&lt;problem&gt;.ext (No per-question folders)</option>
+              <option value="solutions_flat_file">Minimal: solutions/&lt;problem&gt;.ext (Single folder only)</option>
+              <option value="category_problem_folder">Detailed: &lt;category&gt;/&lt;problem&gt;/solution.ext + README.md</option>
+            </select>
+          </label>
+
+          <label class="check-row">
+            <input id="set-auto-push" type="checkbox" />
+            <span>Automatically push to GitHub when a Codeforces submission completes</span>
+          </label>
+
+          <label class="check-row">
+            <input id="set-only-ac" type="checkbox" />
+            <span>Auto-push only Accepted (AC) submissions (recommended; manual Push still works for any attempt)</span>
+          </label>
+
+          <label class="check-row">
+            <input id="set-auto-sync-index" type="checkbox" />
+            <span>Update root <code>README.md</code> & <code>index.json</code> on every push</span>
+          </label>
+
+          <div class="actions-row">
+            <button id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Custom Categories</h2>
+          <p class="help-text">
+            Organize questions by your own study categories (used for GitHub folders & filtering).
+          </p>
+          <div class="input-row">
+            <input id="new-cat-input" type="text" placeholder="e.g. Bitmasks, Segment Tree..." />
+            <button id="add-cat-btn" class="btn btn-secondary">Add Category</button>
+          </div>
+          <div id="settings-cat-chips" class="chips-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Backup & Restore</h2>
+          <p class="help-text">
+            Export or restore your local library (statuses, favourites, categories, and notes). Tokens are excluded from exports.
+          </p>
+          <div class="actions-row">
+            <button id="export-btn" class="btn btn-secondary">Export JSON Backup</button>
+            <label class="btn btn-secondary file-label">
+              Import JSON Backup
+              <input id="import-file" type="file" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDIT PROBLEM MODAL -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit Question</h3>
+        <button id="edit-modal-close" class="icon-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="two-col">
+          <label class="field">
+            <span>Solve Status</span>
+            <select id="edit-status">
+              <option value="unsolved">Unsolved</option>
+              <option value="attempted">Attempted</option>
+              <option value="solved">Solved</option>
+              <option value="review">Need Review</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>GitHub Folder Category</span>
+            <select id="edit-primary-cat"></select>
+          </label>
+        </div>
+
+        <label class="check-row">
+          <input id="edit-favorite" type="checkbox" />
+          <span>★ Mark as Favourite Question</span>
+        </label>
+
+        <div class="field">
+          <span>Custom Categories</span>
+          <div id="edit-cat-chips" class="chips-list"></div>
+        </div>
+
+        <label class="field">
+          <span>Notes & Approach</span>
+          <textarea id="edit-notes" rows="5" placeholder="Key observation, complexity, edge cases..."></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="edit-delete-btn" class="btn btn-danger">Delete</button>
+        <div class="spacer"></div>
+        <button id="edit-push-btn" class="btn btn-secondary">Push to GitHub</button>
+        <button id="edit-save-btn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD QUESTION MODAL -->
+  <div id="add-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add Codeforces Question</h3>
+        <button id="add-modal-close" class="icon-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Codeforces URL or Problem ID (e.g. https://codeforces.com/contest/1985/problem/A or 1985A)</span>
+          <input id="add-q-input" type="text" placeholder="1985A or https://codeforces.com/problemset/problem/1985/A" />
+        </label>
+        <label class="field">
+          <span>Title (optional)</span>
+          <input id="add-q-title" type="text" placeholder="Creating Words" />
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span>Status</span>
+            <select id="add-q-status">
+              <option value="unsolved">Unsolved</option>
+              <option value="attempted">Attempted</option>
+              <option value="solved">Solved</option>
+              <option value="review">Need Review</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="add-q-cat"></select>
+          </label>
+        </div>
+        <label class="check-row">
+          <input id="add-q-fav" type="checkbox" />
+          <span>★ Add to Favourites</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="add-q-save-btn" class="btn btn-primary">Add Question</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

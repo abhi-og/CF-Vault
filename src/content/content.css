@@ -1,0 +1,329 @@
+/* Scoped styles for CF Vault injected UI on Codeforces */
+
+.cfv-problem-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 0 0 12px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.cfv-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cfv-brand {
+  font-weight: 700;
+  font-size: 12px;
+  color: #3730a3;
+  letter-spacing: 0.02em;
+  margin-right: 4px;
+}
+
+.cfv-status-group {
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 2px;
+  border-radius: 6px;
+  gap: 2px;
+}
+
+.cfv-status-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cfv-status-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: #0f172a;
+}
+
+.cfv-status-btn.active[data-status="unsolved"] {
+  background: #ffffff;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.cfv-status-btn.active[data-status="attempted"] {
+  background: #fef3c7;
+  color: #92400e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.cfv-status-btn.active[data-status="solved"] {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.cfv-status-btn.active[data-status="review"] {
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.cfv-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.cfv-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.cfv-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cfv-btn-fav.active {
+  background: #fef9c3;
+  border-color: #facc15;
+  color: #854d0e;
+}
+
+.cfv-btn-primary {
+  background: #4338ca;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+
+.cfv-btn-primary:hover {
+  background: #3730a3;
+  border-color: #3730a3;
+}
+
+.cfv-sidebar-box {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  color: #1e293b;
+}
+
+.cfv-sidebar-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cfv-field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.cfv-select,
+.cfv-input,
+.cfv-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.cfv-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.cfv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cfv-chip {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.cfv-chip.active {
+  background: #4338ca;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+
+.cfv-add-cat-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.cfv-save-hint {
+  font-size: 11px;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.cfv-row-push-btn {
+  margin-left: 6px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #3730a3;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.cfv-row-push-btn:hover {
+  background: #e0e7ff;
+}
+
+.cfv-row-push-btn.pushed {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.cfv-submission-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+}
+
+.cfv-list-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.cfv-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.cfv-badge-solved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cfv-badge-attempted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cfv-badge-review {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.cfv-badge-fav {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.cfv-badge-cat {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.cfv-toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.cfv-toast {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 11px 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  border-left: 4px solid #6366f1;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.cfv-toast.success {
+  border-left-color: #22c55e;
+}
+
+.cfv-toast.error {
+  border-left-color: #ef4444;
+}
+
+.cfv-toast-title {
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.cfv-toast a {
+  color: #93c5fd;
+  text-decoration: underline;
+}
